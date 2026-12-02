@@ -51,11 +51,19 @@ def test_headless_tmux_plugin_lifecycle_and_manual_protection(tmp_path: Path) ->
         )
         assert once.returncode == 0, once.stderr
 
-        # Wait briefly for tmux to refresh automatic-rename format
-        time.sleep(0.2)
-        res_name = tmux_cmd("display-message", "-p", "-t", "0:0", "#{window_name}|#{automatic-rename}|#{@auto_title}")
-        assert res_name.returncode == 0, res_name.stderr
-        win_name, auto_flag, auto_title = res_name.stdout.strip().split("|")
+        # Wait for tmux's internal automatic-rename timer (NAME_INTERVAL ~500ms)
+        deadline = time.monotonic() + 3.0
+        win_name, auto_flag, auto_title = "", "", ""
+        while time.monotonic() < deadline:
+            res_name = tmux_cmd(
+                "display-message", "-p", "-t", "0:0", "#{window_name}|#{automatic-rename}|#{@auto_title}"
+            )
+            assert res_name.returncode == 0, res_name.stderr
+            win_name, auto_flag, auto_title = res_name.stdout.strip().split("|")
+            if win_name == "demo_workspace":
+                break
+            time.sleep(0.05)
+
         assert auto_flag == "1"
         assert auto_title == "demo_workspace"
         assert win_name == "demo_workspace"
