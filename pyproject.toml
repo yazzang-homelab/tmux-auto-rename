@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tmux-auto-rename"
+version = "0.1.0"
+description = "Zero-LLM, zero-token automatic tmux window naming for AI coding agents, SSH, and Git"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Lee SaYah" },
+]
+keywords = [
+    "tmux",
+    "tmux-plugin",
+    "tpm",
+    "claude-code",
+    "codex",
+    "opencode",
+    "gemini-cli",
+    "ai-agents",
+    "terminal",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Terminals",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yazzang-homelab/tmux-auto-rename"
+Repository = "https://github.com/yazzang-homelab/tmux-auto-rename"
+Issues = "https://github.com/yazzang-homelab/tmux-auto-rename/issues"
+Changelog = "https://github.com/yazzang-homelab/tmux-auto-rename/blob/main/CHANGELOG.md"
+
+[project.scripts]
+tmux-auto-rename = "tmux_auto_rename.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
